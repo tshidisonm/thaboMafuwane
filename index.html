@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thabo A. Mafuwane | Author • Speaker • Facilitator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0f0f0f;
+            --dark: #1a1a1a;
+            --accent: #d4af37;
+            --accent-light: #e8c547;
+            --red: #c0392b;
+            --text: #f5f5f5;
+            --text-muted: #aaaaaa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Cambria', serif;
+            background: var(--primary);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 15, 15, 0.95);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 1rem 5%;
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent);
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--accent-light);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero */
+        .hero {
+            height: 100vh;
+            min-height: 700px;
+            background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.85)), url('https://picsum.photos/id/1015/2000/1200') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            position: relative;
+            margin: auto;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 5%;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--accent);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 4.2rem;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            font-weight: normal;
+        }
+
+        .hero .subtitle {
+            font-size: 1.8rem;
+            color: var(--accent-light);
+            margin-bottom: 1.5rem;
+            font-style: italic;
+            margin: 40px 0 50px;
+        }
+
+        .hero p {
+            max-width: 500px;
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 16px 36px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #111;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-light);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid var(--accent);
+        }
+
+        .btn-outline:hover {
+            background: var(--accent);
+            color: #111;
+        }
+
+        /* Book Promo Floating */
+        .book-float {
+            position: absolute;
+            right: 8%;
+            bottom: 15%;
+            background: #111;
+            border-radius: 16px;
+            padding: 15px;
+            width: 260px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+            border: 1px solid var(--accent);
+            z-index: 10;
+        }
+
+        /* Profile */
+        .profile-section {
+            padding: 120px 5% 80px;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 6rem;
+            align-items: center;
+        }
+
+        .profile-image {
+            position: relative;
+        }
+
+        .profile-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7);
+        }
+
+        .profile-image::after {
+            content: '';
+            position: absolute;
+            inset: -15px;
+            border: 3px solid var(--accent);
+            border-radius: 24px;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        /* Book Section */
+        .book-section {
+            background: linear-gradient(135deg, #1a1a1a 0%, #111 100%);
+            padding: 100px 5%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .book-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .book-cover {
+            position: relative;
+            text-align: center;
+        }
+
+        .book-cover img {
+            max-width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.8);
+            transition: transform 0.5s ease;
+        }
+
+        .book-cover:hover img {
+            transform: scale(1.03) rotate(2deg);
+        }
+
+        .price-badge {
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            background: var(--red);
+            color: white;
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            font-weight: bold;
+            box-shadow: 0 15px 35px rgba(192, 57, 43, 0.5);
+            font-size: 1.4rem;
+        }
+
+        /* Services */
+        .services {
+            padding: 100px 5%;
+            background: var(--dark);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .services-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(212,175,55,0.15);
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            transition: all 0.4s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--accent);
+            background: rgba(212,175,55,0.05);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+        }
+
+        .service-card i {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Contact */
+        .contact {
+            padding: 100px 5%;
+            background: linear-gradient(135deg, var(--dark), #0a0a0a);
+        }
+
+        .contact-container {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        /* Footer */
+        footer {
+            background: #0a0a0a;
+            padding: 3rem 5% 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(212,175,55,0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .profile-section, .book-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            nav ul { gap: 1.5rem; font-size: 0.95rem; }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="container">
+            <div class="logo">THABO A.MAFUWANE</div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#book">The Book</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge">NEW BOOK OUT NOW</div>
+            <h1>Don't Get Married<br>If You Haven't Read This</h1>
+            <p class="subtitle">Thabo A. Mafuwane</p>
+            <p>Practical wisdom on commitment, sacrifice, and the realities of modern marriage.</p>
+            
+            <div class="cta-group">
+                <a href="#book" class="btn btn-primary">GET THE BOOK – R295</a>
+                <a href="#contact" class="btn btn-outline">BOOK A SPEAKING ENGAGEMENT</a>
+            </div>
+        </div>
+
+        <!-- Floating Book -->
+        <div class="book-float">
+            <img src="book-preview.webp" alt="Don't Get Married" style="width:100%; border-radius:8px; margin-bottom:12px;">
+            <div style="text-align:center; font-size:1.5rem; font-weight:bold; color:#fff;">R295</div>
+        </div>
+    </section>
+
+    <!-- ABOUT / PROFILE -->
+    <section class="profile-section" id="about">
+        <div class="profile-image">
+            <img src="mafuwane.png" alt="Thabo A. Mafuwane">
+        </div>
+        <div>
+            <h2 style="font-size:2.8rem; margin-bottom:1.5rem; color:var(--accent);">Meet Thabo A. Mafuwane</h2>
+            <p style="font-size:1.25rem; color:var(--text-muted); margin-bottom:2rem;">
+                Author, relationship facilitator, and passionate speaker dedicated to helping individuals and couples build stronger, more intentional relationships.
+            </p>
+            <p style="margin-bottom:2rem;">
+                With deep insight into family dynamics, conflict resolution, and the challenges of contemporary marriage, Thabo combines cultural wisdom with practical tools that create lasting transformation.
+            </p>
+            
+            <h3 style="color:var(--accent); margin:2rem 0 1rem;">Areas of Expertise</h3>
+            <ul style="list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                <li style="padding-left:28px; position:relative;">→ Parental Influence &amp; Family Systems</li>
+                <li style="padding-left:28px; position:relative;">→ Pre-Marital &amp; Marriage Counseling</li>
+                <li style="padding-left:28px; position:relative;">→ Conflict Resolution</li>
+                <li style="padding-left:28px; position:relative;">→ Corporate &amp; Community Workshops</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- BOOK SECTION -->
+    <section class="book-section" id="book">
+        <div class="book-grid">
+            <div class="book-cover">
+                <img src="book-preview.webp" alt="Don't Get Married Book Cover">
+                <div class="price-badge">
+                    R295<br>
+                    <span style="font-size:0.9rem; opacity:0.9;">per copy</span>
+                </div>
+            </div>
+            <div>
+                <h2 style="font-size:2.6rem; line-height:1.2; margin-bottom:1.5rem;">
+                    "Don't Get Married If You Haven't Read This Book"
+                </h2>
+                <p style="font-size:1.2rem; color:var(--text-muted);">
+                    A powerful and honest discussion about commitment, sacrifice, and the realities of marriage in today's world.
+                </p>
+                <div style="margin:2.5rem 0; padding:20px; background:rgba(255,255,255,0.05); border-left:5px solid var(--accent);">
+                    <em>"A must-read before saying 'I do'."</em>
+                </div>
+                <a href="#contact" class="btn btn-primary" style="font-size:1.3rem; padding:18px 50px;">ORDER YOUR COPY NOW</a>
+                <p style="margin-top:2rem; font-size:0.95rem; color:var(--text-muted);">Phone: <strong>079 992 7434</strong> • Email: teenation06@gmail.com</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services" id="services">
+        <div class="section-header">
+            <h2>Services &amp; Offerings</h2>
+            <p style="color:var(--text-muted); max-width:600px; margin:0 auto;">Helping individuals, couples, families and organizations build healthier relationships</p>
+        </div>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-book-open"></i>
+                <h3>Keynote Speaking</h3>
+                <p>Inspiring talks for weddings, corporate events, churches, and conferences.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-users"></i>
+                <h3>Family &amp; Marriage Facilitation</h3>
+                <p>Guided sessions to strengthen family bonds and resolve deep-rooted issues.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-handshake"></i>
+                <h3>Conflict Resolution</h3>
+                <p>Professional mediation for couples, families, and workplace teams.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-ring"></i>
+                <h3>Pre-Marital Counseling</h3>
+                <p>Comprehensive preparation programs for engaged couples.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-chart-line"></i>
+                <h3>Corporate Workshops</h3>
+                <p>Team-building and emotional intelligence training for organizations.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-seedling"></i>
+                <h3>Personal Coaching</h3>
+                <p>One-on-one guidance for personal growth and relationship mastery.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+        <div class="contact-container">
+            <h2 style="font-size:3rem; margin-bottom:1rem;">Let's Start a Conversation</h2>
+            <p style="font-size:1.3rem; color:var(--text-muted); margin-bottom:3rem;">
+                Whether you want to purchase the book, book Thabo for an event, or seek guidance — reach out today.
+            </p>
+            
+            <div style="display:flex; justify-content:center; gap:3rem; flex-wrap:wrap; margin:3rem 0;">
+                <a href="tel:0799927434" style="font-size:2rem; color:var(--accent); text-decoration:none; display:flex; align-items:center; gap:12px;">
+                    <i class="fas fa-phone"></i> 079 992 7434
+                </a>
+                <a href="mailto:teenation06@gmail.com" style="font-size:1.6rem; color:var(--accent); text-decoration:none;">
+                    <i class="fas fa-envelope"></i> teenation06@gmail.com
+                </a>
+            </div>
+            
+            <div style="margin-top:3rem;">
+                <p style="margin-bottom:1rem;">Follow on Social Media</p>
+                <div style="font-size:2rem; display:flex; gap:25px; justify-content:center;">
+                    <a href="#" style="color:var(--accent);">📘</a>
+                    <a href="#" style="color:var(--accent);">📷</a>
+                    <a href="#" style="color:var(--accent);">🎵</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Thabo A. Mafuwane. All Rights Reserved.</p>
+        <p style="margin-top:10px; font-size:0.9rem; color:var(--text-muted);">Crafted with wisdom and intention</p>
+    </footer>
+
+    <script>
+        // Simple scroll animation
+        document.querySelectorAll('.service-card').forEach((card, i) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            setTimeout(() => {
+                card.style.transition = 'all 0.6s ease';
+                card.style.transitionDelay = `${i * 100}ms`;
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, 300);
+        });
+    </script>
+</body>
+</html>
